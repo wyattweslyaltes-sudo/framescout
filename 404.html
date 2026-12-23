@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FrameScout</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;text-align:center;background:#090B0D;color:#F7F8FA;font:17px/1.4 system-ui}a{color:#090B0D;background:#FFD34B;padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+<p>There is no page at this address.</p>
+<a id="go" href="./">Open FrameScout</a>
+<script>
+// This file is shown for any wrong address, so look upwards for the folder that holds the app.
+(async () => {
+  for (let dir = new URL('./', location.href); ; dir = new URL('../', dir)) {
+    const v = await fetch(new URL('version.json', dir), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (v && v.name === 'FrameScout') { document.getElementById('go').href = dir.href; location.replace(dir.href); return; }
+    if (dir.pathname === '/') return;
+  }
+})();
+</script>
+</body>
+</html>

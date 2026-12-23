@@ -1,0 +1,15 @@
+.nojekyll
+404.html
+THIRD-PARTY.txt
+icons/apple-touch-icon.png
+icons/icon-192.png
+icons/icon-512.png
+icons/icon-maskable-512.png
+index.html
+manifest.webmanifest
+sw.js
+version.json
+vision/detector-0720bf247b.js
+vision/face-b4578f3594.js
+vision/segmenter-e24338a717.js
+vision/wasm-f00ec4731f.js
